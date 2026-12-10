@@ -16,8 +16,6 @@ Jekyll::Hooks.register :site, :pre_render do |site|
     http.use_ssl = true
     http.read_timeout = 30
     http.open_timeout = 10
-    # Disable SSL verification for Railway backend (only needed if SSL cert has issues)
-    http.verify_mode = OpenSSL::SSL::VERIFY_NONE if defined?(OpenSSL::SSL::VERIFY_NONE)
     
     Jekyll.logger.info "arXiv:", "Fetching data from #{uri}..."
     response = http.get(uri.path + (uri.query ? "?#{uri.query}" : ''))
@@ -47,8 +45,6 @@ Jekyll::Hooks.register :site, :pre_render do |site|
     http_history.use_ssl = true
     http_history.read_timeout = 30
     http_history.open_timeout = 10
-    # Disable SSL verification for Railway backend (only needed if SSL cert has issues)
-    http_history.verify_mode = OpenSSL::SSL::VERIFY_NONE if defined?(OpenSSL::SSL::VERIFY_NONE)
     
     response_history = http_history.get(uri_history.path)
     
@@ -72,25 +68,23 @@ Jekyll::Hooks.register :site, :pre_render do |site|
     site.data['arxiv_latest'] = []
     site.data['arxiv_history'] = []
   end
-  
-  # Also write data to a JSON file for client-side loading (avoids CORS)
-  # Write to source directory so Jekyll will copy it to the output
+end
+
+# Write the data straight into the build output for client-side loading, so
+# builds never touch the source tree.
+Jekyll::Hooks.register :site, :post_write do |site|
   begin
-    data_dir = File.join(site.source, 'assets', 'js', 'data')
-    FileUtils.mkdir_p(data_dir) unless File.directory?(data_dir)
-    
-    arxiv_json_path = File.join(data_dir, 'arxiv-latest.json')
-    json_content = JSON.pretty_generate(site.data['arxiv_latest'] || [])
-    File.write(arxiv_json_path, json_content)
-    Jekyll.logger.info "arXiv:", "Written JSON data to #{arxiv_json_path} (#{json_content.bytesize} bytes)"
-    
-    history_json_path = File.join(data_dir, 'arxiv-history.json')
-    history_content = JSON.pretty_generate(site.data['arxiv_history'] || [])
-    File.write(history_json_path, history_content)
-    Jekyll.logger.info "arXiv:", "Written history data to #{history_json_path} (#{history_content.bytesize} bytes)"
+    data_dir = File.join(site.dest, 'assets', 'js', 'data')
+    FileUtils.mkdir_p(data_dir)
+
+    { 'arxiv-latest.json' => 'arxiv_latest', 'arxiv-history.json' => 'arxiv_history' }.each do |name, key|
+      path = File.join(data_dir, name)
+      content = JSON.pretty_generate(site.data[key] || [])
+      File.write(path, content)
+      Jekyll.logger.info "arXiv:", "Written #{path} (#{content.bytesize} bytes)"
+    end
   rescue StandardError => e
     Jekyll.logger.error "arXiv:", "Failed to write JSON files: #{e.class} - #{e.message}"
     Jekyll.logger.error "arXiv:", e.backtrace.first(3).join("\n") if e.backtrace
   end
 end
-

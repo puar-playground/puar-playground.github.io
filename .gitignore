@@ -28,3 +28,6 @@ assets/css/jekyll-theme-chirpy.css
 assets/css/jekyll-theme-chirpy.css.map
 assets/js/dist/
 assets/js/data/search.json
+
+# Generated at build time by _plugins/arxiv-data-hook.rb
+assets/js/data/arxiv-*.json
