@@ -1,12 +1,12 @@
 #  The contact options.
 
-# - type: email
-#   icon: "fas fa-envelope"
-#   noblank: true # open link in current tab
+- type: email
+  icon: "fas fa-envelope"
+  noblank: true # open link in current tab
 
-# - type: google-scholar
-#   icon: "fas fa-user-graduate"
-#   url: https://scholar.google.com/citations?user=uBGjz-EAAAAJ
+- type: google-scholar
+  icon: "fas fa-user-graduate"
+  url: https://scholar.google.com/citations?user=uBGjz-EAAAAJ
 
 - type: openreview
   icon: "fa-solid fa-book-open-reader"
@@ -24,9 +24,9 @@
   icon: "fa-brands fa-orcid"
   url: "https://orcid.org/0000-0002-1999-1137"
 
-# - type: linkedin
-#   icon: 'fab fa-linkedin'   # icons powered by <https://fontawesome.com/>
-#   url:  'https://www.linkedin.com/in/jian-chen-1a0b9a11b/'                  # Fill with your Linkedin homepage
+- type: linkedin
+  icon: 'fab fa-linkedin'   # icons powered by <https://fontawesome.com/>
+  url:  'https://www.linkedin.com/in/jian-chen-1a0b9a11b/'                  # Fill with your Linkedin homepage
 
 - type: facebook
   icon: "fab fa-facebook"
