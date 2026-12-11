@@ -15,8 +15,21 @@ order: 1
 I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale synthetic data, training and distilling generative models, designing LLM agent systems, and post-training LLMs for tool use. Recent projects include a fast voice cloning model and an agent for Dolby Atmos mixing.
 
 
+<style>
+  .content a.cv-btn, .content a.cv-btn:visited {
+    display: inline-block; font-size: 0.875rem; padding: 0.3em 1em; border-radius: 1.5em;
+    color: var(--text-color) !important; text-decoration: none;
+    background: linear-gradient(135deg, rgba(128,128,128,0.08), rgba(128,128,128,0.28));
+    border: 1px solid rgba(128, 128, 128, 0.5) !important;
+    transition: all 0.2s ease-in-out;
+  }
+  .content a.cv-btn:hover {
+    background: linear-gradient(135deg, rgba(128,128,128,0.18), rgba(128,128,128,0.42));
+    border-color: rgba(128, 128, 128, 0.8) !important;
+  }
+</style>
 <p style="margin: 0.6em 0;">
-  <a href="{{ site.url }}/download/Jian_Chen_CV_en.pdf" download class="btn btn-outline-primary btn-sm" style="border-radius: 1.5em; padding: 0.25em 0.9em; border: 1px solid currentColor !important;">
+  <a href="{{ site.url }}/download/Jian_Chen_CV_en.pdf" download class="cv-btn">
     <i class="fas fa-file-arrow-down"></i>&nbsp; Download my CV (PDF)
   </a>
 </p>
