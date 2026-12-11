@@ -15,7 +15,7 @@ order: 1
 This page is a casual introduction to who I am and how I think. If you are looking for the formal version, you can download my CV here:
 
 <p style="margin: 0.6em 0;">
-  <a href="{{ site.url }}/download/Jian_Chen_CV_en.pdf" download class="btn btn-outline-primary btn-sm" style="border-radius: 1.5em; padding: 0.25em 0.9em;">
+  <a href="{{ site.url }}/download/Jian_Chen_CV_en.pdf" download class="btn btn-outline-primary btn-sm" style="border-radius: 1.5em; padding: 0.25em 0.9em; border: 1px solid currentColor !important;">
     <i class="fas fa-file-arrow-down"></i>&nbsp; Download my CV (PDF)
   </a>
 </p>
