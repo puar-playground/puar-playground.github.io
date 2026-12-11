@@ -26,13 +26,13 @@ This page is a casual introduction to who I am and how I think. If you are looki
 
 I'm a Senior AI Researcher at Dolby Laboratories in Atlanta. I work on generative models for speech and music, and on LLM agents: systems that understand what someone wants, plan the steps, and call the right tools to get it done. One of my projects is a fast voice cloning model; another is an agent that turns a text prompt into a Dolby Atmos mix. I also work closely with engineering teams to bring research toward real products.
 
-## A Winding Path
+## How I Got Here
 
-I changed direction several times before finding my field. I started my undergrad in materials science and switched to applied math. A naive fascination with holographic imaging then took me to a master's in electrical engineering, where I ended up learning signal processing and machine learning.
+I changed direction several times before finding my field. I studied applied math as an undergrad, then did a master's in electrical engineering, where I ended up learning signal processing and machine learning.
 
-My [PhD](https://puar-playground.github.io/posts/defense_passed/) began with four years of bioinformatics at a medical school. Those were dark times, but they taught me two things: some problems are limited by nature, no matter how smart or stubborn you are; and resources, environment, and choosing the right field matter a lot. When ChatGPT and Midjourney arrived, I switched labs and moved into generative models and LLMs.
+My [PhD](https://puar-playground.github.io/posts/defense_passed/) began with four years of bioinformatics at a medical school. Those were dark times, but they taught me two things: in biomedical research, nature itself sets hard limits that no amount of cleverness or stubbornness can get around; and resources, environment, and choosing the right field matter a lot. When ChatGPT and Midjourney arrived, I switched labs and moved into generative models and LLMs, where I spent much of my time on document understanding. After graduating, I followed my curiosity into speech and music models.
 
-Each switch meant starting over, and each one left me with something I still use. Along the way, I learned to embrace change and to go after the direction I find most valuable.
+Every time I switched, I had to start over, but I also learned a lot of interesting things. Along the way, I learned to embrace change and to go after the direction I find most valuable.
 
 ## How I Think About Research
 
