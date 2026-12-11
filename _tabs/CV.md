@@ -40,7 +40,7 @@ I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale
 ## Beyond Research
 
 ### Tennis 🎾
-After moving to Atlanta in 2025, I started playing tennis. I take lessons, practice regularly, and slowly work on my [UTR](https://app.utrsports.net/profiles/5990914). Since I started in my 30s, I know I'll never be a pro, and that's fine. I just want to get a little better within my own limits and enjoy making progress. 
+After moving to Atlanta in 2025, I started playing tennis. I take lessons, practice regularly, and slowly work on my [UTR](https://app.utrsports.net/profiles/5990914). Since I started in my 30s, I know I'll never be a pro, and that's fine. I just want to get a little better within my own limits and enjoy making progress.
 
 ### Music 🎸
 I used to play fingerstyle guitar and share my arrangements on [YouTube](https://www.youtube.com/@jianchen2550). These days I've switched to electric guitar, though I haven't practiced as hard as I'd like, and I hope to find time to get better. I also took a songwriting course from Berklee Online in 2025 and picked up a few techniques, though I'm still not much of a songwriter.
