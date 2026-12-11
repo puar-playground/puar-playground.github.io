@@ -56,7 +56,7 @@ After moving to Atlanta in 2025 I picked up tennis again, and it has grown into 
 ### Music 🎸
 Music has been with me since long before research: I play guitar and arrange music as a hobby, and I share my work on [YouTube](https://www.youtube.com/@jianchen2550). In 2025 I completed Berklee Online's songwriting certificate — writing music for the pure joy of it.
 
-### Life Timestamp ⏱️
+### Life Timestamp 💗
 The counter below shows how many seconds I have been alive. Somewhere before it reaches a number starting with 3 — about three billion seconds, roughly 95 years — it will stop. I keep it here to see my life at that scale: every experience and feeling, good or bad, is temporary.
 
 <div style="text-align: right;">
