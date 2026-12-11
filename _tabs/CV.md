@@ -12,19 +12,15 @@ order: 1
 
 ## Jian Chen
 
-I am a Senior AI Researcher at Dolby Laboratories working on audio foundation models, multimodal large language models, and agentic systems. My research spans language, audio, and vision, covering multimodal generation and reasoning, post-training, compression, and distillation.
+I am a Senior AI Researcher at Dolby Laboratories building speech, music, and multimodal foundation models and the LLM agents that use them. I train generative models end to end, build LLM agents and post-train their models for tool use, and work across research and engineering teams to take models from prototype toward product.
 
->[<i class="fas fa-address-card"></i>]({{ site.url }}/download/Jian_Chen_CV_en.pdf) CV in PDF · [<i class="fas fa-envelope"></i>](mailto:jian.chen@dolby.com) jian.chen@dolby.com · [<i class="fas fa-user-graduate"></i>](https://scholar.google.com/citations?user=uBGjz-EAAAAJ) Google Scholar · [<i class="fab fa-github"></i>](https://github.com/puar-playground) GitHub
+>[<i class="fas fa-address-card"></i>]({{ site.url }}/download/Jian_Chen_CV_en.pdf) CV in PDF · [<i class="fas fa-envelope"></i>](mailto:cjcobalt@icloud.com) cjcobalt@icloud.com · [<i class="fas fa-user-graduate"></i>](https://scholar.google.com/citations?user=uBGjz-EAAAAJ) Google Scholar · [<i class="fab fa-github"></i>](https://github.com/puar-playground) GitHub
 
 ## Research
 
-### Speech & Audio AI — *2025 – present*
+### Speech, Music & Audio Agents — *2025 – present*
 
-At Dolby Laboratories, my work centers on audio AI — audio foundation models and the agentic systems around them. The research directions closest to my heart include **audio agentic systems**: LLM-based assistants that interpret natural-language prompts and audio inputs, then orchestrate modular audio skills — source separation, spatial layout, trajectory design — for controllable, object-based spatial audio creation and editing; and **efficient voice cloning**: transcript-free, non-autoregressive approaches that combine masked generation with accelerated flow-matching rendering to deliver large end-to-end speedups with competitive speaker similarity and intelligibility across English and Chinese. I am also working on **full-duplex speech-to-speech models** for natural, real-time spoken dialogue.
-
-### Efficient LLMs & Compression — *2025 – present*
-
-This is a collaboration with friends outside of work: together we have been making LLMs cheaper to serve. Swift-SVD (ICML 2026) extends low-rank KV-cache compression with dynamic rank allocation across layers and shows that incremental-SVD is numerically more stable than classical SVD-based approaches, improving QA and perplexity under compression; KV-Core (NeurIPS 2025 Workshop) provides the data-aware benchmarking and the simple, theoretically optimal core method behind it.
+At Dolby Laboratories, my work centers on audio AI — audio foundation models and the agentic systems around them. The research directions closest to my heart include **audio agentic systems**: LLM-based assistants that interpret natural-language prompts and audio inputs, then orchestrate modular audio skills — source separation, spatial layout, trajectory design — for controllable, object-based spatial audio creation and editing; and **efficient voice cloning**: transcript-free, non-autoregressive approaches that combine masked generation with accelerated flow-matching rendering to deliver large end-to-end speedups with competitive speaker similarity and intelligibility across English and Chinese.
 
 ### Multimodal LLMs & Document Understanding — *2024 – 2025*
 
@@ -33,6 +29,10 @@ A long-standing thread of mine is helping multimodal LLMs truly read. At Adobe I
 ### Spatial Planning — *2024*
 
 In this area I work on layout generation and planning: LACE (ICLR 2024), a continuous diffusion model that uses constrained optimization to unify multiple conditional inputs for layout generation and editing, and TextLap (EMNLP 2024), which customizes language models for text-to-layout planning and reached state-of-the-art on graphical design benchmarks.
+
+### Side Collaboration: Efficient LLMs — *2025 – present*
+
+With friends outside of work, I contribute to research on making LLMs cheaper to serve, including Swift-SVD (ICML 2026) on low-rank KV-cache compression.
 
 ## Education
 - [Ph.D.](https://puar-playground.github.io/posts/defense_passed/) in Computer Science, University at Buffalo, *2018 Fall – 2025 Spring*
