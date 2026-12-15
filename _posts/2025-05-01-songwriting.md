@@ -8,9 +8,4 @@ tags: [course, music]
 
 I’ve earned my [Songwriting certificate](https://www.coursera.org/account/accomplishments/verify/8NL465U4ZQVK) from Berklee Online via Coursera. 
 
-<iframe
-  src="{{ '/download/Berklee Songwriting.pdf' | relative_url }}"
-  width="100%"
-  height="600px"
-  style="border:none;">
-</iframe>
+{% include pdf-viewer.html src="/download/Berklee Songwriting.pdf" height="600px" %}

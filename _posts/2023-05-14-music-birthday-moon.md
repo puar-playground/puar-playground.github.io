@@ -28,9 +28,4 @@ This is a short mix of two songs the "happy birthday to you" & "fly me to the mo
 ### The Guitar Tabs:
 
 
-<iframe
-  src="{{ '/assets/music_sheet/birthday_moon.pdf' | relative_url }}"
-  width="100%"
-  height="800px"
-  style="border:none;">
-</iframe>
+{% include pdf-viewer.html src="/assets/music_sheet/birthday_moon.pdf" height="800px" %}

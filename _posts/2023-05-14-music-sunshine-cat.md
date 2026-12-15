@@ -11,9 +11,4 @@ I recorded this arrangement at: [here](https://www.youtube.com/watch?v=vLg1a1LJW
 ### The Guitar Tabs:
 
 
-<iframe
-  src="{{ '/assets/music_sheet/cat_in_sunshine.pdf' | relative_url }}"
-  width="100%"
-  height="800px"
-  style="border:none;">
-</iframe>
+{% include pdf-viewer.html src="/assets/music_sheet/cat_in_sunshine.pdf" height="800px" %}

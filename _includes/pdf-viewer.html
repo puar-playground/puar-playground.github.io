@@ -1,0 +1,4 @@
+<div class="pdf-viewer" data-src="{{ include.src | relative_url }}"{% if include.fit %} data-fit="{{ include.fit }}"{% endif %} style="width:100%;height:{{ include.height | default: '560px' }};max-height:75vh;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;border:1px solid rgba(128,128,128,.35);border-radius:4px;box-sizing:border-box;margin:1em 0;">
+  <p style="opacity:.6;padding:.5em;">Loading PDF…</p>
+</div>
+<script type="module" src="{{ '/assets/js/pdf-viewer.js' | relative_url }}"></script>

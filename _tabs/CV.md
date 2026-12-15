@@ -14,6 +14,7 @@ order: 1
 
 I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale synthetic data, training and distilling generative models, designing LLM agent systems, and post-training LLMs for tool use. Recent projects include a fast voice cloning model and an agent for Dolby Atmos mixing.
 
+>[<i class="fas fa-envelope"></i>](mailto:cjcobalt@icloud.com) cjcobalt@icloud.com · [<i class="fas fa-user-graduate"></i>](https://scholar.google.com/citations?user=uBGjz-EAAAAJ) Google Scholar · [<i class="fab fa-github"></i>](https://github.com/puar-playground) GitHub · [<i class="fab fa-linkedin"></i>](https://www.linkedin.com/in/jian-chen-1a0b9a11b/) LinkedIn
 
 <style>
   .content a.cv-btn, .content a.cv-btn:visited {
@@ -34,8 +35,7 @@ I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale
   </a>
 </p>
 
->[<i class="fas fa-envelope"></i>](mailto:cjcobalt@icloud.com) cjcobalt@icloud.com · [<i class="fas fa-user-graduate"></i>](https://scholar.google.com/citations?user=uBGjz-EAAAAJ) Google Scholar · [<i class="fab fa-github"></i>](https://github.com/puar-playground) GitHub · [<i class="fab fa-linkedin"></i>](https://www.linkedin.com/in/jian-chen-1a0b9a11b/) LinkedIn
-
+{% include pdf-viewer.html src="/download/Jian_Chen_CV_en.pdf" fit="1.0" %}
 
 ## Beyond Research
 

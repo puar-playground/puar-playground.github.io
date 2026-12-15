@@ -20,9 +20,4 @@ This is a piece from my friend refar. I love it so much that I made a guitar tab
 
 ## The Guitar tab:
 
-<iframe
-  src="{{ '/assets/music_sheet/mixdown_B_minor.pdf' | relative_url }}"
-  width="100%"
-  height="800px"
-  style="border:none;">
-</iframe>
+{% include pdf-viewer.html src="/assets/music_sheet/mixdown_B_minor.pdf" height="800px" %}
