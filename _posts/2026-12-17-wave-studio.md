@@ -1,6 +1,6 @@
 ---
 title: >-
-    🌊 Wave Studio: a Mini DAW in your browser 
+    🌊 Wave Studio: a mini DAW in your browser 
 date: 2026-12-17 00:00:00 +100
 categories: [Music, Tools]
 tags: [feature, music]
