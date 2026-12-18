@@ -6,7 +6,9 @@ sitemap: false
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#151922">
   <title>Studio · Jian Chen</title>
   <meta name="description" content="Browser-based multitrack audio viewer and editor with spectrogram. Runs entirely on your device.">
   <link rel="stylesheet" href="{{ '/assets/css/studio.css' | relative_url }}">
@@ -30,7 +32,9 @@ sitemap: false
       <button id="btnPlay" disabled title="Space">&#9654; Play</button>
       <button id="btnStop" disabled title="Esc">&#9632; Stop</button>
       <label class="chk"><input id="chkLoop" type="checkbox"> Loop</label>
+      <button id="btnMore" class="morebtn" aria-expanded="false" title="Show all tools">Tools &#9662;</button>
     </div>
+    <div class="more">
     <div class="grp seg" role="group" aria-label="Tool">
       <button id="toolSelect" class="on" title="Select time range (V)">Select</button>
       <button id="toolHand" title="Pan (H)">Hand</button>
@@ -103,6 +107,7 @@ sitemap: false
       <button id="btnZoomSel" disabled>Zoom to selection</button>
       <button id="btnResetSpec" disabled title="Reset spectrogram zoom (double-click)">Reset spectrogram</button>
     </div>
+    </div>
   </section>
 
   <main id="stage">
@@ -153,6 +158,12 @@ sitemap: false
     <div class="exrow" id="exKbpsRow"><label for="exKbps">Quality</label><select id="exKbps"><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
     <p id="exNote" class="muted small"></p>
     <div class="exbtns"><button id="exCancel" type="button">Cancel</button><button id="exSave" type="button" class="primary">Save&hellip;</button></div>
+  </dialog>
+
+  <dialog id="shareDlg">
+    <h3>Ready to save</h3>
+    <p id="shName" class="muted"></p>
+    <div class="exbtns"><button id="shClose" type="button">Close</button><button id="shDl" type="button">Download</button><button id="shShare" type="button" class="primary">Save to Files / Share&hellip;</button></div>
   </dialog>
 
   <footer class="bar status">

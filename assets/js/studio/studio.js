@@ -355,7 +355,7 @@ function tickPlayback() {
 }
 const togglePlay = () => (engine.playing ? stopPlay(false) : startPlay());
 // Unlock audio on the first user gesture so playback is never blocked later.
-for (const ev of ['pointerdown', 'keydown']) window.addEventListener(ev, () => { if (engine.ctx) engine.unlock(); }, { once: false, passive: true });
+for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) window.addEventListener(ev, () => { if (engine.ctx) engine.unlock(); }, { once: false, passive: true });
 function seek(t) {
   S.playhead = Math.max(0, Math.min(D(), t));
   if (engine.playing) startPlay(); else requestDraw();
@@ -889,6 +889,7 @@ const isOpen = (k) => S.dock.open.includes(k);
 function setPane(kind, on) {
   const open = S.dock.open, i = open.indexOf(kind);
   if (on && i < 0) {
+    if (phone()) open.length = 0;                                      // phones: one panel at a time
     open.push(kind); S.dock.w[kind] = 400;
     layoutDock();                                                      // un-hide first: WebGL needs a visible canvas
     if (kind === '3d' && !ensure3d()) { open.splice(open.indexOf(kind), 1); layoutDock(); flash('3D view needs WebGL2, which this browser does not provide.', 4000); return; }
@@ -1253,6 +1254,86 @@ el.btnStop.onclick = () => stopPlay(true);
 el.btnCrop.onclick = cropToSelection;
 el.btnNorm.onclick = normalizeTrack;
 el.btnUndo.onclick = undo;
+// ── Phones & touch: Tools drawer, two-finger pinch / pan ──
+function phone() { return window.matchMedia('(max-width: 760px)').matches; }
+{
+  const tools = document.querySelector('.tools'), more = $('btnMore');
+  const setDrawer = (on) => { tools.classList.toggle('open', on); more.setAttribute('aria-expanded', String(on)); more.innerHTML = on ? 'Tools &#9652;' : 'Tools &#9662;'; };
+  more.onclick = () => setDrawer(!tools.classList.contains('open'));
+  tools.querySelector('.more').addEventListener('click', (e) => { if (e.target.closest('button')) setDrawer(false); });
+  el.stage.addEventListener('pointerdown', () => setDrawer(false), true);
+}
+/** Two-finger gesture on a node: h.start(m) when the second finger lands, h.move(m) while both move. m = {x, y, d} (centre + finger distance, page px). */
+function pinchable(node, h) {
+  const pts = new Map(); let on = false;
+  const mid = () => { const [a, b] = [...pts.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1 }; };
+  node.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'touch') return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { on = true; h.start(mid()); e.stopImmediatePropagation(); } else if (on) e.stopImmediatePropagation();
+  }, true);
+  node.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (on) { e.stopImmediatePropagation(); if (pts.size >= 2) h.move(mid()); }
+  }, true);
+  const up = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (on) { e.stopImmediatePropagation(); if (pts.size === 0) on = false; }
+  };
+  node.addEventListener('pointerup', up, true); node.addEventListener('pointercancel', up, true);
+}
+{
+  let st = null;
+  pinchable(el.over, {
+    start: (m) => { drag = null; const r = el.over.getBoundingClientRect(); st = { d: m.d, dur: S.view.dur, tAt: x2t(m.x - r.left, r.width) }; },
+    move: (m) => {
+      if (!st || !project.tracks.length) return;
+      const r = el.over.getBoundingClientRect(), nd = Math.min(D(), Math.max(0.02, st.dur * st.d / m.d));
+      setView(st.tAt - ((m.x - r.left) / r.width) * nd, nd, 90);
+    },
+  });
+  let s3 = null;
+  pinchable(el.c3d, {
+    start: (m) => { d3 = null; s3 = { d: m.d, dist: S.fx.dist, x: m.x, y: m.y }; },
+    move: (m) => {
+      if (!s3 || !v3) return;
+      S.fx.dist = Math.max(0.5, Math.min(16, s3.dist * s3.d / m.d));
+      v3.opt.az = S.fx.az; v3.opt.dist = S.fx.dist; v3.opt.tx = S.fx.tx; v3.opt.tz = S.fx.tz;
+      v3.pan(m.x - s3.x, m.y - s3.y); s3.x = m.x; s3.y = m.y;
+      S.fx.tx = v3.opt.tx; S.fx.tz = v3.opt.tz; applyFx(); syncFxUi();
+    },
+  });
+}
+/** Touch screens have no double-click on every browser: make a quick double tap fire one, once. */
+function doubleTap(node) {
+  let last = null, down = null, synth = 0;
+  node.addEventListener('dblclick', (e) => { if (e.isTrusted && Date.now() - synth < 800) e.stopImmediatePropagation(); }, true);
+  node.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') down = { x: e.clientX, y: e.clientY }; }, true);
+  node.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'touch' || !down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10; down = null;
+    if (moved) { last = null; return; }
+    const now = Date.now();
+    if (last && now - last.t < 350 && Math.hypot(e.clientX - last.x, e.clientY - last.y) < 30) {
+      last = null; synth = now;
+      node.dispatchEvent(new MouseEvent('dblclick', { clientX: e.clientX, clientY: e.clientY, bubbles: true }));
+    } else last = { t: now, x: e.clientX, y: e.clientY };
+  }, true);
+}
+doubleTap(el.spectrum); doubleTap(el.c3d); doubleTap(el.over);
+// iPhones without audioSession (older iOS) mute Web Audio when the silent switch is on: a looping silent <audio> moves it to the media channel.
+if (!navigator.audioSession && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) {
+  const once = () => {
+    window.removeEventListener('touchend', once, true); window.removeEventListener('click', once, true);
+    const n = 4410, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    const a = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); a.loop = true; a.play().catch(() => {});
+  };
+  window.addEventListener('touchend', once, true); window.addEventListener('click', once, true);
+}
 el.btnExport.onclick = () => exportAudio(false);
 el.btnExportTrack.onclick = () => exportAudio(true);
 el.btnExportClip.onclick = exportClip;

@@ -84,10 +84,40 @@ output { color: var(--text); min-width: 52px; font-family: ui-monospace, Menlo, 
   padding: 4px 10px; border-radius: 6px; font-size: 12px; }
 #cvLive { width: 240px; height: 36px; background: #07090d; border: 1px solid var(--line); border-radius: 4px; }
 
+/* ── Phones and narrow windows ── */
+.more { display: contents; }
+.morebtn { display: none; margin-left: auto; }
+#dock canvas, #cvStereo, #cvGonio, #cvCym { touch-action: none; }
 @media (max-width: 760px) {
   .grp + .grp { border-left: 0; padding-left: 0; }
-  #stage { grid-template-columns: 120px minmax(0, 1fr); } #stage #cvOver { left: 120px; width: calc(100% - 120px); }
+  #stage { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 22px 168px minmax(0, 1fr); }
+  #stage #cvOver { left: 112px; width: calc(100% - 112px); }
   #cvLive { display: none; }
+  .bar { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); gap: 8px; }
+  .bar.status { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  .bar.top h1, #stSel { display: none; }
+  .bar.top .back { font-size: 0; }
+  .bar.top .back::before { content: "\2190"; font-size: 20px; }
+  .bar.top { flex-wrap: nowrap; }
+  .bar.top button { padding: 7px 10px; white-space: nowrap; }
+  .tools { position: relative; }
+  .morebtn { display: inline-block; }
+  .more { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; max-height: 62dvh; overflow-y: auto;
+    flex-direction: column; align-items: flex-start; gap: 10px; padding: 10px 12px 14px; background: var(--panel2);
+    border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0,0,0,.55); }
+  .tools.open .more { display: flex; }
+  .more .grp { width: 100%; }
+  #stage { min-height: 150px; }
+  .pane > header .muted { display: none; }
+  .head .row { flex-wrap: wrap; row-gap: 2px; }
+  .head .nm { flex: 1 0 100%; }
+}
+@media (pointer: coarse) {
+  button, select { min-height: 36px; }
+  select, input[type=text] { font-size: 16px; }      /* iOS zooms the page when a smaller field gets focus */
+  input[type=range] { height: 28px; }
+  .head button { min-height: 22px; min-width: 26px; }
+  .hsplit { flex-basis: 16px; } .vsplit { flex-basis: 14px; }
 }
 
 #stage canvas[hidden] { display: none; }
@@ -146,9 +176,9 @@ output { color: var(--text); min-width: 52px; font-family: ui-monospace, Menlo, 
 #paneBtns button.on { background: var(--accent); border-color: var(--accent); color: #1a0a12; position: relative; z-index: 1; }
 
 /* ── Export dialog ── */
-#exportDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
-#exportDlg::backdrop { background: rgba(0,0,0,.55); }
-#exportDlg h3 { margin: 0 0 12px; font-size: 16px; }
+#exportDlg, #shareDlg { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+#exportDlg::backdrop, #shareDlg::backdrop { background: rgba(0,0,0,.55); }
+#exportDlg h3, #shareDlg h3 { margin: 0 0 12px; font-size: 16px; }
 .exrow { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 10px; margin: 8px 0; }
 .exrow[hidden] { display: none; }
 .exrow input[type=text], .exrow select { width: 100%; font: inherit; color: var(--text); background: #0d1017; border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; }

@@ -6,6 +6,7 @@ import { FORMATS, m4aSupported } from './codecs.js';
 const $ = (id) => document.getElementById(id);
 const PREF = 'studio.export.v1';
 export const canPickFile = () => typeof window.showSaveFilePicker === 'function';
+export const canShareFiles = () => { try { return matchMedia('(pointer: coarse)').matches && !canPickFile() && !!navigator.canShare && navigator.canShare({ files: [new File([''], 'a.wav', { type: 'audio/wav' })] }); } catch { return false; } };
 export const canPickDir = () => typeof window.showDirectoryPicker === 'function';
 export const cleanName = (s) => (s || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '_').replace(/^\.+/, '').trim().slice(0, 120);
 
@@ -32,7 +33,7 @@ export async function askExport(opts) {
     $('exKbpsRow').hidden = !f.lossy;
     const where = opts.multiple
       ? (canPickDir() ? 'You will pick a folder, and each section is saved into it as 01_…, 02_… .' : 'Your browser saves each section to its download folder (it may ask once to allow several downloads).')
-      : (canPickFile() ? 'You will pick where to save it.' : 'This browser saves to its download folder. (Chrome and Edge let you choose the folder.)');
+      : (canPickFile() ? 'You will pick where to save it.' : canShareFiles() ? 'When it is encoded you can save it to the Files app or share it.' : 'This browser saves to its download folder. (Chrome and Edge let you choose the folder.)');
     note.textContent = (opts.note ? opts.note + ' ' : '') + where;
   };
   fmtEl.onchange = refresh; refresh();
@@ -69,8 +70,23 @@ export async function writeOut(blob, opt, baseName) {
   const ext = FORMATS[opt.fmt].ext, fileName = `${cleanName(baseName) || 'audio'}.${ext}`;
   if (opt.handle) { const w = await opt.handle.createWritable(); await w.write(blob); await w.close(); return opt.handle.name; }
   if (opt.dir) { const fh = await opt.dir.getFileHandle(fileName, { create: true }); const w = await fh.createWritable(); await w.write(blob); await w.close(); return fileName; }
+  if (canShareFiles()) { await offerShare(new File([blob], fileName, { type: FORMATS[opt.fmt].mime })); return fileName; }
+  download(blob, fileName); return fileName;
+}
+function download(blob, fileName) {
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 8000);
-  return fileName;
+}
+/** Phones: the share sheet (Save to Files, AirDrop, …) needs a fresh tap, so ask for one after encoding. */
+function offerShare(file) {
+  const dlg = $('shareDlg');
+  $('shName').textContent = `${file.name} · ${(file.size / 1048576).toFixed(1)} MB`;
+  return new Promise((resolve) => {
+    const end = () => { dlg.onclose = null; if (dlg.open) dlg.close(); resolve(); };
+    $('shClose').onclick = end; dlg.onclose = end;
+    $('shDl').onclick = () => { download(file, file.name); end(); };
+    $('shShare').onclick = async () => { try { await navigator.share({ files: [file] }); end(); } catch (e) { if (!e || e.name !== 'AbortError') { download(file, file.name); end(); } } };
+    dlg.showModal();
+  });
 }
