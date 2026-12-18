@@ -45,6 +45,8 @@ After moving to Atlanta in 2025, I started playing tennis. I take lessons, pract
 ### Music 🎸
 I used to play fingerstyle guitar and share my arrangements on [YouTube](https://www.youtube.com/@jianchen2550). These days I've switched to electric guitar, though I haven't practiced as hard as I'd like, and I hope to find time to get better. I also took a songwriting course from Berklee Online in 2025 and picked up a few techniques, though I'm still not much of a songwriter.
 
+I also build small audio tools for fun. [**Studio**]({{ '/sound_lab/studio/' | relative_url }}) is a multitrack audio viewer and editor with a spectrogram that runs entirely in your browser (still a work in progress).
+
 ### Life Timestamp 💗
 The counter below shows how many seconds I have been alive. Sometime before it reaches a number starting with 3 — about three billion seconds, roughly 95 years — my time will be up. I keep it here to see my life at that scale: every experience and feeling, good or bad, is temporary.
 

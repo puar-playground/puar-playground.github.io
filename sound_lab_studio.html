@@ -1,0 +1,181 @@
+---
+permalink: /sound_lab/studio/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio · Jian Chen</title>
+  <meta name="description" content="Browser-based multitrack audio viewer and editor with spectrogram. Runs entirely on your device.">
+  <link rel="stylesheet" href="{{ '/assets/css/studio.css' | relative_url }}">
+</head>
+<body>
+<div id="app"
+     data-demo-a="{{ '/assets/audio/atmos_night/vocals.mp3' | relative_url }}"
+     data-demo-b="{{ '/assets/audio/atmos_night/instrumental.mp3' | relative_url }}">
+
+  <header class="bar top">
+    <a class="back" href="{{ '/' | relative_url }}" title="Back to site">&larr; jian-chen.name</a>
+    <h1>Studio</h1>
+    <span class="grow"></span>
+    <button id="btnOpen" class="primary">Add audio…</button>
+    <button id="btnDemo">Demo (2 tracks)</button>
+    <input id="fileInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" multiple hidden>
+  </header>
+
+  <section class="bar tools">
+    <div class="grp">
+      <button id="btnPlay" disabled title="Space">&#9654; Play</button>
+      <button id="btnStop" disabled title="Esc">&#9632; Stop</button>
+      <label class="chk"><input id="chkLoop" type="checkbox"> Loop</label>
+    </div>
+    <div class="grp seg" role="group" aria-label="Tool">
+      <button id="toolSelect" class="on" title="Select time range (V)">Select</button>
+      <button id="toolHand" title="Pan (H)">Hand</button>
+      <button id="toolZoom" title="Box zoom on spectrogram (Z)">Zoom</button>
+    </div>
+    <div class="grp">
+      <span class="muted">Panels</span>
+      <div class="grp seg" id="paneBtns">
+        <button data-pane="3d" title="Open the 3D surface in its own panel">3D surface</button>
+        <button data-pane="spectrum" title="Open the 2D spectrum (with the EQ curve) in its own panel">Spectrum</button>
+        <button data-pane="stereo" title="Open the stereo image in its own panel">Stereo</button>
+        <button data-pane="cymatics" title="Open the Cymatics simulation in its own panel">Cymatics</button>
+      </div>
+      <label>Channels
+        <select id="selChan">
+          <option value="mix" selected>Mix</option>
+          <option value="LR">L / R</option>
+          <option value="MS">Mid / Side</option>
+          <option value="L">L only</option>
+          <option value="R">R only</option>
+          <option value="M">Mid only</option>
+          <option value="S">Side only</option>
+        </select>
+      </label>
+      <label>Scale
+        <select id="selScale">
+          <option value="log">Log</option>
+          <option value="mel" selected>Mel</option>
+          <option value="linear">Linear</option>
+        </select>
+      </label>
+      <label>FFT
+        <select id="selFft"><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option></select>
+      </label>
+      <div class="swatches" id="swatches" title="Colour map"></div>
+      <label class="chk"><input id="chkInvert" type="checkbox"> Invert</label>
+      <label>Floor
+        <input id="rngFloor" type="range" min="-120" max="-30" value="-85">
+        <output id="outFloor">-85 dB</output>
+      </label>
+    </div>
+    <div class="grp">
+      <label title="Stereo width of the selected track(s): 0% mono, 100% original, 200% extra wide (Mid/Side)">Width
+        <input id="rngWidth" type="range" min="0" max="200" value="100" disabled>
+        <output id="outWidth">100%</output>
+      </label>
+    </div>
+    <div class="grp">
+      <button id="btnSplit" disabled title="Split the selected track(s) at the playhead, or at both edges of the selected range (S)">Split</button>
+      <button id="btnSplitAll" disabled title="Split all tracks (Shift+S)">Split all</button>
+      <button id="btnDelete" disabled title="Delete the selected clip, or the selected range on selected tracks (Delete)">Delete</button>
+      <button id="btnJoin" disabled title="Join the selected clips of a track back into one clip (Ctrl-click clips to select several)">Join clips</button>
+      <button id="btnMerge" disabled title="Select 2+ tracks (Shift/Cmd-click their names), then merge them over the selected range into one new track">Merge</button>
+      <label class="chk"><input id="chkRemove" type="checkbox"> remove sources</label>
+    </div>
+    <div class="grp">
+      <button id="btnCrop" disabled title="Keep only the selected range on all tracks">Crop</button>
+      <button id="btnNorm" disabled title="Peak-normalize the selected track to -1 dBFS">Normalize</button>
+      <button id="btnUndo" disabled>Undo</button>
+      <button id="btnExport" disabled title="Export the selection (or everything) as a mixdown WAV">Export mix</button>
+      <button id="btnExportTrack" disabled title="Export only the selected track">Export track</button>
+      <button id="btnExportClip" disabled title="Export the selected clip (click a clip in a lane first)">Export clip</button>
+    </div>
+    <div class="grp">
+      <button id="btnMarker" disabled title="Add a section marker at the playhead (M). Drag a flag in the ruler to move it, double-click to rename or delete.">Marker</button>
+      <button id="btnSplitMarkers" disabled title="Cut every track at every marker">Split at markers</button>
+      <button id="btnExportSections" disabled title="Download each marker-to-marker section of the mix as its own WAV">Export sections</button>
+      <button id="btnFx" disabled title="EQ and reverb for the selected track(s)">FX</button>
+      <button id="btnZoomFit" disabled title="Fit whole project in time">Fit</button>
+      <button id="btnZoomSel" disabled>Zoom to selection</button>
+      <button id="btnResetSpec" disabled title="Reset spectrogram zoom (double-click)">Reset spectrogram</button>
+    </div>
+  </section>
+
+  <main id="stage">
+    <div id="corner"></div>
+    <canvas id="cvRuler"></canvas>
+    <div id="heads"></div>
+    <canvas id="cvTracks"></canvas>
+    <div id="specSide"></div>
+    <canvas id="cvSpec"></canvas>
+    <div id="panelEffects" hidden></div>
+    <canvas id="cvOver"></canvas>
+    <div id="dropHint">
+      <div>
+        <strong>Drop audio files here</strong>
+        <p>Each file becomes a track. Everything is analyzed locally in your browser; nothing is uploaded.</p>
+        <p class="muted small">Drag a clip to move it (edges trim) &nbsp;·&nbsp; S: split &nbsp;·&nbsp; Delete: remove clip &nbsp;·&nbsp; Shift-drag in a lane: select range<br>Wheel: zoom &nbsp;·&nbsp; Shift+wheel: pan time &nbsp;·&nbsp; Alt+wheel: pan frequency &nbsp;·&nbsp; V/H/Z: tools &nbsp;·&nbsp; Space: play/pause</p>
+      </div>
+    </div>
+    <div id="busy" hidden>Analyzing…</div>
+  </main>
+
+  <div id="splitDock" class="hsplit" hidden title="Drag to resize"></div>
+  <section id="dock" hidden>
+    <div id="dockRow">
+      <section class="pane" id="pane3d" data-kind="3d" hidden>
+        <header><b>3D surface</b><span class="grow"></span><button class="pset" title="Show / hide this panel's settings">Settings</button><button class="pclose" title="Close">&times;</button></header>
+        <div class="pbody"><canvas id="cv3d"></canvas><canvas id="cv3dLab"></canvas><div class="pfx" id="panelFx3" hidden></div></div>
+      </section>
+      <section class="pane" id="paneSpectrum" data-kind="spectrum" hidden>
+        <header><b>Spectrum (2D) + EQ</b><span class="muted small">drag dots &middot; double-click: add / remove</span><span class="grow"></span><button class="pset">Settings</button><button class="pclose" title="Close">&times;</button></header>
+        <div class="pbody"><canvas id="cvSpectrum"></canvas><div class="pfx is2d" id="panelFx2" hidden></div></div>
+      </section>
+      <section class="pane" id="paneStereo" data-kind="stereo" hidden>
+        <header><b>Stereo image</b><span class="grow"></span><button class="pclose" title="Close">&times;</button></header>
+        <div class="pbody"><canvas id="cvStereo"></canvas><canvas id="cvGonio"></canvas></div>
+      </section>
+      <section class="pane" id="paneCym" data-kind="cymatics" hidden>
+        <header><b>Cymatics</b><span class="muted small">simulation</span><span class="grow"></span><button class="pclose" title="Close">&times;</button></header>
+        <div class="pbody"><canvas id="cvCym"></canvas></div>
+      </section>
+    </div>
+  </section>
+
+  <dialog id="exportDlg">
+    <h3>Export audio</h3>
+    <div class="exrow" id="exNameRow"><label for="exName">File name</label><input id="exName" type="text" spellcheck="false" autocomplete="off"></div>
+    <div class="exrow"><label for="exFmt">Format</label><select id="exFmt"></select></div>
+    <div class="exrow" id="exKbpsRow"><label for="exKbps">Quality</label><select id="exKbps"><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option><option value="320">320 kbps</option></select></div>
+    <p id="exNote" class="muted small"></p>
+    <div class="exbtns"><button id="exCancel" type="button">Cancel</button><button id="exSave" type="button" class="primary">Save&hellip;</button></div>
+  </dialog>
+
+  <footer class="bar status">
+    <canvas id="cvLive" width="240" height="36" title="Live spectrum"></canvas>
+    <span id="stHover" class="mono">&nbsp;</span>
+    <span class="grow"></span>
+    <span id="stSel" class="mono muted"></span>
+    <span id="stInfo" class="mono muted"></span>
+  </footer>
+</div>
+{%- comment -%} Cache-busting: every module URL gets the build time, so a browser can never mix a new studio.js with an old view3d.js. {%- endcomment -%}
+{%- assign v = site.time | date: '%s' -%}
+{%- assign base = '/assets/js/studio/' | relative_url -%}
+<script type="importmap">
+{ "imports": {
+{%- assign mods = 'dsp,project,engine,spectro,palettes,spectrum2d,stereo,view3d,fx,cymatics,codecs,exportdlg' | split: ',' -%}
+{%- for m in mods %}
+  "{{ base }}{{ m }}.js": "{{ base }}{{ m }}.js?v={{ v }}",
+{%- endfor %}
+  "{{ base }}studio.js": "{{ base }}studio.js?v={{ v }}"
+} }
+</script>
+<script>window.STUDIO_BUILD = "{{ v }}";</script>
+<script type="module" src="{{ base }}studio.js?v={{ v }}"></script>
+</body>
+</html>
