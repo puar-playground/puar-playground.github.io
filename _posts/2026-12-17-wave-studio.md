@@ -1,5 +1,6 @@
 ---
-title: 🎚️ In-Browser Mini DAW
+title: >-
+    🎚️ Wave Studio: a in-Browser Mini DAW
 date: 2026-12-17 00:00:00 +100
 categories: [Music, Tools]
 tags: [feature, music]
