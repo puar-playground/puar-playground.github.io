@@ -88,14 +88,15 @@ output { color: var(--text); min-width: 52px; font-family: ui-monospace, Menlo, 
 .more { display: contents; }
 .morebtn { display: none; margin-left: auto; }
 #dock canvas, #cvStereo, #cvGonio, #cvCym { touch-action: none; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 520px) and (pointer: coarse) {
   .grp + .grp { border-left: 0; padding-left: 0; }
   #stage { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: 22px 168px minmax(0, 1fr); }
   #stage #cvOver { left: 112px; width: calc(100% - 112px); }
   #cvLive { display: none; }
   .bar { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); gap: 8px; }
   .bar.status { padding-bottom: max(4px, env(safe-area-inset-bottom)); }
-  .bar.top h1, #stSel { display: none; }
+  #stSel, .dsub { display: none; }
+  .bar.top h1 { font-size: 14px; white-space: nowrap; }
   .bar.top .back { font-size: 0; }
   .bar.top .back::before { content: "\2190"; font-size: 20px; }
   .bar.top { flex-wrap: nowrap; }
@@ -111,6 +112,14 @@ output { color: var(--text); min-width: 52px; font-family: ui-monospace, Menlo, 
   .pane > header .muted { display: none; }
   .head .row { flex-wrap: wrap; row-gap: 2px; }
   .head .nm { flex: 1 0 100%; }
+}
+@media (max-height: 520px) and (pointer: coarse) {          /* phone held sideways */
+  #stage { grid-template-rows: 22px 104px minmax(0, 1fr); min-height: 120px; }
+  .bar { padding-top: 4px; padding-bottom: 4px; }
+  .tools { padding-top: 3px; padding-bottom: 3px; }
+  .more { max-height: 70dvh; }
+  #app.pfull .bar.top { display: none; }      /* a full-screen panel gets the title bar's height too */
+  .pane > header { padding-top: 1px; padding-bottom: 1px; }
 }
 @media (pointer: coarse) {
   button, select { min-height: 36px; }

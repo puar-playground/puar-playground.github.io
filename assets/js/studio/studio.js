@@ -905,7 +905,7 @@ function layoutDock() {
   if (!has) S.dock.max = false;
   const mx = has && !!S.dock.max;   // mx: panels take the whole screen under the toolbar
   el.dock.hidden = !has; el.splitDock.hidden = !has || mx; el.stage.hidden = mx;
-  el.dock.classList.toggle('full', mx);
+  el.dock.classList.toggle('full', mx); el.app.classList.toggle('pfull', mx);
   if (!mx) { S.dock.h = Math.max(110, Math.min(S.dock.h, maxDockH())); el.dock.style.height = S.dock.h + 'px'; } else el.dock.style.height = '';
   for (const b of el.dockRow.querySelectorAll('.pmax')) { b.textContent = mx ? 'Back' : 'Full'; b.title = mx ? 'Back to the tracks and spectrogram' : 'Make this panel fill the screen'; }
   for (const sp of [...el.dockRow.querySelectorAll('.vsplit')]) sp.remove();
@@ -1260,7 +1260,7 @@ el.btnCrop.onclick = cropToSelection;
 el.btnNorm.onclick = normalizeTrack;
 el.btnUndo.onclick = undo;
 // ── Phones & touch: Tools drawer, two-finger pinch / pan ──
-function phone() { return window.matchMedia('(max-width: 760px)').matches; }
+function phone() { return window.matchMedia('(max-width: 760px), (max-height: 520px) and (pointer: coarse)').matches; }
 {
   const tools = document.querySelector('.tools'), more = $('btnMore');
   const setDrawer = (on) => { tools.classList.toggle('open', on); more.setAttribute('aria-expanded', String(on)); more.innerHTML = on ? 'Tools &#9652;' : 'Tools &#9662;'; };
