@@ -159,7 +159,8 @@ output { color: var(--text); min-width: 52px; font-family: ui-monospace, Menlo, 
 
 /* ── Dock: independent view panels below the spectrogram ── */
 #dock { flex: 0 0 auto; height: 300px; display: flex; background: #05070b; border-top: 1px solid var(--line); min-height: 0; }
-#dock[hidden], #splitDock[hidden] { display: none; }
+#dock[hidden], #splitDock[hidden], #stage[hidden] { display: none; }
+#dock.full { flex: 1 1 auto; min-height: 0; }
 #dockRow { flex: 1; display: flex; min-width: 0; min-height: 0; }
 .hsplit { flex: 0 0 7px; cursor: row-resize; background: var(--panel); border-top: 1px solid var(--line); position: relative; touch-action: none; }
 .hsplit::after, .vsplit::after { content: ''; position: absolute; inset: 0; margin: auto; background: #4a5670; border-radius: 2px; }

@@ -889,7 +889,7 @@ const isOpen = (k) => S.dock.open.includes(k);
 function setPane(kind, on) {
   const open = S.dock.open, i = open.indexOf(kind);
   if (on && i < 0) {
-    if (phone()) open.length = 0;                                      // phones: one panel at a time
+    if (phone()) { open.length = 0; S.dock.max = true; }               // phones: one panel at a time, full screen
     open.push(kind); S.dock.w[kind] = 400;
     layoutDock();                                                      // un-hide first: WebGL needs a visible canvas
     if (kind === '3d' && !ensure3d()) { open.splice(open.indexOf(kind), 1); layoutDock(); flash('3D view needs WebGL2, which this browser does not provide.', 4000); return; }
@@ -898,13 +898,16 @@ function setPane(kind, on) {
 }
 function maxDockH() {   // always leave room for the ruler, the track lanes and a usable spectrogram above
   const top = el.stage.getBoundingClientRect().top;
-  return Math.max(110, window.innerHeight - top - 40 - 164 - 150);
+  return Math.max(110, window.innerHeight - top - 36 - 230);
 }
 function layoutDock() {
   const open = S.dock.open, has = open.length > 0;
-  el.dock.hidden = el.splitDock.hidden = !has;
-  S.dock.h = Math.max(110, Math.min(S.dock.h, maxDockH()));
-  el.dock.style.height = S.dock.h + 'px';
+  if (!has) S.dock.max = false;
+  const mx = has && !!S.dock.max;   // mx: panels take the whole screen under the toolbar
+  el.dock.hidden = !has; el.splitDock.hidden = !has || mx; el.stage.hidden = mx;
+  el.dock.classList.toggle('full', mx);
+  if (!mx) { S.dock.h = Math.max(110, Math.min(S.dock.h, maxDockH())); el.dock.style.height = S.dock.h + 'px'; } else el.dock.style.height = '';
+  for (const b of el.dockRow.querySelectorAll('.pmax')) { b.textContent = mx ? 'Back' : 'Full'; b.title = mx ? 'Back to the tracks and spectrogram' : 'Make this panel fill the screen'; }
   for (const sp of [...el.dockRow.querySelectorAll('.vsplit')]) sp.remove();
   for (const k of Object.keys(PANE_EL)) paneEl(k).hidden = !isOpen(k);
   open.forEach((k, i) => {
@@ -942,6 +945,8 @@ el.paneBtns.addEventListener('click', (e) => { const b = e.target.closest('butto
 for (const k of Object.keys(PANE_EL)) {
   const pn = paneEl(k);
   pn.querySelector('.pclose').onclick = () => setPane(k, false);
+  const mxb = document.createElement('button'); mxb.className = 'pmax'; pn.querySelector('.pclose').before(mxb);
+  mxb.onclick = () => { S.dock.max = !S.dock.max; layoutDock(); };
   const set = pn.querySelector('.pset'), fxp = pn.querySelector('.pfx');
   if (set && fxp) set.onclick = () => { fxp.hidden = !fxp.hidden; };
 }
