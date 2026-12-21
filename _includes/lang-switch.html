@@ -1,0 +1,41 @@
+<!--
+  English / 中文 switch for a bilingual page: include lang-switch.html (with Liquid braces)
+  Wrap each language in <div class="lang-en" markdown="1"> ... </div> and <div class="lang-zh" markdown="1"> ... </div>.
+  English by default; the choice is remembered (localStorage "post_lang") and shared by every bilingual page.
+  Scripts that change with the language read window.siteLang and listen for the "langchange" event on document.
+-->
+<style>
+.lang-switch { display: inline-flex; border: 1px solid var(--border-color); border-radius: 999px; overflow: hidden; margin: 0.5em 0 1em; }
+.lang-switch button { border: none; background: transparent; color: var(--text-color); padding: 0.25em 0.9em; font-size: 0.9em; cursor: pointer; }
+.lang-switch button.active { background: rgba(120, 180, 235, 0.3); font-weight: 600; }
+.lang-zh { display: none; }
+body.post-zh .lang-zh { display: block; }
+body.post-zh .lang-en { display: none; }
+body.post-zh span.lang-zh { display: inline; }
+</style>
+
+<div class="lang-switch" role="group" aria-label="Language">
+  <button type="button" data-lang="en">English</button>
+  <button type="button" data-lang="zh">中文</button>
+</div>
+
+<script>
+(function () {
+  function set(lang) {
+    window.siteLang = lang;
+    document.body.classList.toggle("post-zh", lang === "zh");
+    document.querySelectorAll(".lang-switch button").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.lang === lang);
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem("post_lang", lang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("langchange", { detail: lang }));
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("post_lang"); } catch (e) {}
+  set(saved === "zh" ? "zh" : "en");
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () { set(b.dataset.lang); });
+  });
+})();
+</script>
