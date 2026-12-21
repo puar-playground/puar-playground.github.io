@@ -16,7 +16,11 @@ order: 1
 
 ## Hi, I'm Jian Chen
 
-I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale synthetic data, training and distilling generative models, designing LLM agent systems, and post-training LLMs for tool use. Recent projects include cross-architecture distillation of IndexTTS into a fast voice cloning model, voice baking with Pocket TTS, and an agent for Dolby Atmos mixing. The Pocket TTS work also gave Ayaka her voice: on [绫华 Assist]({{ '/ayaka/' | relative_url }}){:target="_blank" rel="noopener"} you can talk with her by voice, with speech recognition and synthesis running entirely in your browser.
+I'm a Senior AI Researcher at Dolby Laboratories, working on generative models for audio and speech, and on LLM agents. My work covers the whole pipeline: building large-scale synthetic data, training and distilling generative models, designing agent systems, and post-training LLMs for tool use.
+
+Recently, I built an LLM agent for Dolby Atmos mixing, and [Tacit-TTS]({% post_url 2026-09-29-Tacit-TTS %}){:target="_blank" rel="noopener"}, a fast, transcript-free voice cloning model built by cross-architecture distillation. Outside work, I made [Pocket Ayaka](https://huggingface.co/puar-playground/pocket-ayaka){:target="_blank" rel="noopener"} as a small side project: a bilingual text-to-speech model with one voice baked in. It is the voice of [绫华 Assist]({{ '/ayaka/' | relative_url }}){:target="_blank" rel="noopener"}, where you can talk with Ayaka by voice, with speech recognition and synthesis running entirely in your browser.
+
+Beyond these projects, my personal research interests include full-duplex speech models, AI music, model efficiency and interpretability.
 
 </div>
 
@@ -24,7 +28,11 @@ I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale
 
 ## 你好，我是 Jian Chen
 
-我是 Dolby Laboratories 的高级 AI 研究员，工作包括构建大规模合成数据、训练和蒸馏生成模型、设计大语言模型智能体系统，以及面向工具调用的大语言模型后训练。最近的项目包括：把 IndexTTS 跨架构蒸馏成一个快速的声音克隆模型；基于 Pocket TTS 的音色内化，把一个声音直接训练进模型，合成时不再需要参考音频；以及一个用于 Dolby Atmos 混音的智能体。Pocket TTS 的这项工作也给了绫华声音：在[绫华 Assist]({{ '/ayaka/' | relative_url }}){:target="_blank" rel="noopener"}里，你可以直接和她语音对话，语音识别和合成都在你的浏览器里完成。
+我是杜比实验室的高级 AI 研究员，研究方向是音频与语音的生成模型，以及大语言模型智能体。我的工作贯穿整个流程：构建大规模合成数据，训练和蒸馏生成模型，设计智能体系统，以及面向工具调用的大语言模型后训练。
+
+最近，我做了一个用于 Dolby Atmos 混音的智能体，以及 [Tacit-TTS]({% post_url 2026-09-29-Tacit-TTS %}){:target="_blank" rel="noopener"}：一个通过跨架构蒸馏得到的快速声音克隆模型，克隆时不需要参考音频的文字稿。工作之外，我还做了一个小项目 [Pocket Ayaka](https://huggingface.co/puar-playground/pocket-ayaka){:target="_blank" rel="noopener"}：一个单音色的中英双语语音模型。它也是[绫华 Assist]({{ '/ayaka/' | relative_url }}){:target="_blank" rel="noopener"}的声音：在那里，你可以直接和绫华语音对话，语音识别和合成都在你的浏览器里完成。
+
+在这些项目之外，我个人的研究兴趣还包括全双工语音模型、AI 音乐、模型效率和可解释性。
 
 </div>
 
