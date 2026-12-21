@@ -5,7 +5,8 @@
 // the audio of the current utterance (from just before the first word) until the page takes or drops it; the page
 // (ayaka-turns.js) decides what an utterance means: a question for Ayaka, an interruption, or nothing.
 //
-// Messages in:   {type: "load", lib, files: [{url, path}]}   download (or read from the cache) and open the models
+// Messages in:   {type: "load", lib, version, files: [{url, path}]}   download (or read from the cache) and open the
+//                                                               models; version: "?v=..." for the runtime files
 //                {type: "audio", samples}                      16 kHz mono Float32Array
 //                {type: "recognize", id, take}                 text of the utterance so far; take: and start a new one
 //                {type: "drop"}                                forget the utterance
@@ -65,22 +66,22 @@ function concat(chunks, Type) {
   return out;
 }
 
-function startRuntime(lib) {
+function startRuntime(lib, version) {
   return new Promise((resolve, reject) => {
     self.Module = {
-      locateFile: (path) => lib + path,
+      locateFile: (path) => lib + path + version,
       onRuntimeInitialized: () => resolve(self.Module),
       onAbort: (what) => reject(new Error(`sherpa-onnx: ${what}`)),
       print: () => {},
       printErr: (text) => console.debug("sherpa-onnx:", text),
     };
-    importScripts(lib + "sherpa-onnx-wasm-main-vad-asr.js", lib + "sherpa-onnx-online-stream.js", lib + "sherpa-onnx-asr.js",
-      lib + "sherpa-onnx-vad.js");
+    importScripts(...["sherpa-onnx-wasm-main-vad-asr.js", "sherpa-onnx-online-stream.js", "sherpa-onnx-asr.js",
+      "sherpa-onnx-vad.js"].map((name) => lib + name + version));
   });
 }
 
-async function load({ lib, files }) {
-  const [Module, buffers] = await Promise.all([startRuntime(lib), fetchAll(files)]);
+async function load({ lib, version, files }) {
+  const [Module, buffers] = await Promise.all([startRuntime(lib, version || ""), fetchAll(files)]);
   files.forEach(({ path }, i) => Module.FS_createDataFile("/", path, buffers[i], true, false, true));
 
   vad = self.createVad(Module, {

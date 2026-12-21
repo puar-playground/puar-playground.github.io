@@ -3,9 +3,12 @@
   // Pocket Ayaka, run in the browser by ayaka-tts-worker.js; the backend only sends token ids.
   const MODEL_BASE = "https://huggingface.co/puar-playground/pocket-ayaka/resolve/main/onnx/";
   const SCRIPT_BASE = document.currentScript ? new URL(".", document.currentScript.src).href : "/assets/js/";
-  const WORKER_URL = SCRIPT_BASE + "ayaka-tts-worker.js";
+  // ?v=<build time> of this script (ayaka.md): passed on to the workers and their files, so that a new deploy is
+  // used at once instead of the copies the browser keeps for a while
+  const VERSION = document.currentScript ? new URL(document.currentScript.src).search : "";
+  const WORKER_URL = SCRIPT_BASE + "ayaka-tts-worker.js" + VERSION;
   // Ayaka's ears: Silero VAD + Paraformer (Chinese + English) in sherpa-onnx, run by ayaka-asr-worker.js
-  const ASR_WORKER_URL = SCRIPT_BASE + "ayaka-asr-worker.js";
+  const ASR_WORKER_URL = SCRIPT_BASE + "ayaka-asr-worker.js" + VERSION;
   const ASR_LIB = new URL("../sherpa-onnx/", SCRIPT_BASE).href; // not under assets/lib: that is a git submodule
   const ASR_FILES = [
     { url: "https://huggingface.co/csukuangfj/vad/resolve/main/silero_vad.onnx", path: "silero_vad.onnx" },
@@ -246,7 +249,7 @@
           }
         };
       });
-      this.worker.postMessage({ type: "load", lib: ASR_LIB, files: ASR_FILES });
+      this.worker.postMessage({ type: "load", lib: ASR_LIB, version: VERSION, files: ASR_FILES });
       return this.ready;
     },
 

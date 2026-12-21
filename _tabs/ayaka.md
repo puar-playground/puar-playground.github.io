@@ -113,8 +113,60 @@ I can speak with you now: my voice is created right in your browser by [Pocket A
 
 #input-area {
   display: flex;
+  align-items: stretch;
   gap: 0.5em;
 }
+
+/* the input gives up width, so that every button stays inside the chat box on a phone */
+#user-input {
+  min-width: 0;
+  border: 1px solid rgba(128, 128, 128, 0.4) !important;
+}
+
+#user-input:focus {
+  outline: none;
+  border-color: rgba(120, 180, 235, 1) !important;
+  box-shadow: 0 0 0 3px rgba(120, 180, 235, 0.25);
+}
+
+#send-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(90, 160, 225, 1) !important;
+  color: #fff !important;
+}
+
+#send-button:hover {
+  background-color: rgba(70, 140, 210, 1) !important;
+}
+
+#input-area button {
+  flex-shrink: 0;
+}
+
+/* pressed: the button sinks a little (.pressed is set by a script, for touch screens) */
+#input-area button,
+.speak-button {
+  transition: transform 0.08s ease, filter 0.08s ease, background-color 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#input-area button.pressed,
+.speak-button.pressed {
+  transform: scale(0.88);
+  filter: brightness(0.88);
+}
+
+@media (hover: hover) {
+  #input-area button:active,
+  .speak-button:active {
+    transform: scale(0.88);
+    filter: brightness(0.88);
+  }
+}
+
 
 #user-input {
   flex: 1;
@@ -141,8 +193,8 @@ I can speak with you now: my voice is created right in your browser by [Pocket A
 
 #voice-button {
   padding: 0.6em 0.8em;
-  border: 1px solid var(--border-color);
-  background-color: var(--input-bg);
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background-color: rgba(128, 128, 128, 0.08);
   border-radius: 6px;
   cursor: pointer;
   line-height: 1;
@@ -153,12 +205,11 @@ I can speak with you now: my voice is created right in your browser by [Pocket A
   --p: 0;
   position: relative;
   padding: 0.6em 0.8em;
-  border: 1px solid var(--border-color);
-  background-color: var(--input-bg);
+  border: 1px solid rgba(128, 128, 128, 0.4);
+  background-color: rgba(128, 128, 128, 0.08);
   border-radius: 6px;
   cursor: pointer;
   line-height: 1;
-  transition: background-color 0.2s, box-shadow 0.2s;
 }
 
 #mic-button[data-state="loading"] {
@@ -262,6 +313,23 @@ I can speak with you now: my voice is created right in your browser by [Pocket A
 .speak-button.playing {
   opacity: 1;
 }
+
+/* phones: every button inside the chat box (after the rules it overrides) */
+@media (max-width: 480px) {
+  #chat-container {
+    padding: 0.75em;
+  }
+  #input-area {
+    gap: 0.35em;
+  }
+  #mic-button,
+  #voice-button {
+    padding: 0.6em 0.6em;
+  }
+  #send-button {
+    padding: 0.5em 0.8em;
+  }
+}
 </style>
 
 <div id="chat-container">
@@ -270,23 +338,41 @@ I can speak with you now: my voice is created right in your browser by [Pocket A
     <input id="user-input" placeholder="Type your message..." />
     <button id="mic-button" type="button" aria-pressed="false" title="和绫华说话 Talk to me" data-state="off">🎙️</button>
     <button id="voice-button" type="button" aria-pressed="true" title="Voice">🔊</button>
-    <button id="send-button">Send</button>
+    <button id="send-button" type="button" title="Send" aria-label="Send">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 5v7a3 3 0 0 1-3 3H6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 10.5 5.5 15l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
   </div>
   <div id="mic-hint" aria-live="polite"></div>
   <div id="voice-status" aria-live="polite"></div>
 </div>
 
-<script src="{{ '/assets/js/ayaka-turns.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/ayaka-mic.js' | relative_url }}"></script>
-<script src="{{ '/assets/js/ayaka-chat.js' | relative_url }}"></script>
+<script>
+// Touch screens do not always show :active: mark the button as pressed for at least a moment
+document.addEventListener("pointerdown", function (e) {
+  var button = e.target.closest && e.target.closest("#input-area button, .speak-button");
+  if (!button) return;
+  button.classList.add("pressed");
+  var since = Date.now();
+  function release() {
+    setTimeout(function () { button.classList.remove("pressed"); }, Math.max(0, 140 - (Date.now() - since)));
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { button.removeEventListener(t, release); });
+  }
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (t) { button.addEventListener(t, release); });
+});
+</script>
+<script src="{{ '/assets/js/ayaka-turns.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/ayaka-mic.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+<script src="{{ '/assets/js/ayaka-chat.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 <script>
 // the chat box labels follow the page language (the chat itself follows the visitor's own language)
 (function () {
-  var TEXT = { en: { placeholder: "Type your message...", send: "Send" }, zh: { placeholder: "和绫华说点什么…", send: "发送" } };
+  var TEXT = { en: { placeholder: "Message…", send: "Send" }, zh: { placeholder: "和绫华说点什么…", send: "发送" } };
   function apply(lang) {
     var t = TEXT[lang] || TEXT.en;
     document.getElementById("user-input").placeholder = t.placeholder;
-    document.getElementById("send-button").textContent = t.send;
+    var send = document.getElementById("send-button"); // an icon: the label is for tooltips and screen readers
+    send.title = t.send;
+    send.setAttribute("aria-label", t.send);
   }
   apply(window.siteLang);
   document.addEventListener("langchange", function (e) { apply(e.detail); });
