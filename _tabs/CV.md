@@ -16,7 +16,7 @@ order: 1
 
 ## Hi, I'm Jian Chen
 
-I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale synthetic data, training and distilling generative models, designing LLM agent systems, and post-training LLMs for tool use. Recent projects include a fast voice cloning model and an agent for Dolby Atmos mixing.
+I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale synthetic data, training and distilling generative models, designing LLM agent systems, and post-training LLMs for tool use. Recent projects include cross-architecture distillation of IndexTTS into a fast voice cloning model, voice baking with Pocket TTS, and an agent for Dolby Atmos mixing. The Pocket TTS work also gave Ayaka her voice: on [绫华 Assist]({{ '/ayaka/' | relative_url }}){:target="_blank" rel="noopener"} you can talk with her by voice, with speech recognition and synthesis running entirely in your browser.
 
 </div>
 
@@ -24,7 +24,7 @@ I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale
 
 ## 你好，我是 Jian Chen
 
-我是 Dolby Laboratories 的 Senior AI Researcher，工作包括构建大规模 synthetic data、训练和 distill generative model、设计 LLM agent 系统，以及针对 tool use 的 LLM post-training。最近的项目有一个快速的 voice cloning 模型，以及一个用于 Dolby Atmos 混音的 agent。
+我是 Dolby Laboratories 的高级 AI 研究员，工作包括构建大规模合成数据、训练和蒸馏生成模型、设计大语言模型智能体系统，以及面向工具调用的大语言模型后训练。最近的项目包括：把 IndexTTS 跨架构蒸馏成一个快速的声音克隆模型；基于 Pocket TTS 的音色内化，把一个声音直接训练进模型，合成时不再需要参考音频；以及一个用于 Dolby Atmos 混音的智能体。Pocket TTS 的这项工作也给了绫华声音：在[绫华 Assist]({{ '/ayaka/' | relative_url }}){:target="_blank" rel="noopener"}里，你可以直接和她语音对话，语音识别和合成都在你的浏览器里完成。
 
 </div>
 
@@ -58,7 +58,7 @@ I'm a Senior AI Researcher at Dolby Laboratories. I work on building large-scale
 ### Music 🎸
 I used to play fingerstyle guitar and share my arrangements on [YouTube](https://www.youtube.com/@jianchen2550). These days I've switched to electric guitar, though I haven't practiced as hard as I'd like, and I hope to find time to get better. I also took a songwriting course from Berklee Online in 2025 and picked up a few techniques, though I'm still not much of a songwriter.
 
-I also build small audio tools for fun. [**Wave Studio**]({% post_url 2026-12-17-wave-studio %}) is a multitrack audio viewer and editor with a spectrogram that runs entirely in your browser (still a work in progress).
+I also build small audio tools for fun. [**Wave Studio**]({% post_url 2026-12-17-wave-studio %}) is a multitrack audio viewer and editor with a spectrogram that runs entirely in your browser.
 
 ### Tennis 🎾
 After moving to Atlanta in 2025, I started playing tennis. I take lessons, practice regularly, and slowly work on my [UTR](https://app.utrsports.net/profiles/5990914). Since I started in my 30s, I know I'll never be a pro, and that's fine. I just want to get a little better within my own limits and enjoy making progress.
@@ -75,7 +75,7 @@ The counter below shows how many seconds I have been alive. Sometime before it r
 ### 音乐 🎸
 我以前弹 fingerstyle 吉他，并在 [YouTube](https://www.youtube.com/@jianchen2550) 上分享自己的编曲。现在改弹电吉他，不过练得没有自己希望的那么勤，希望以后能抽时间进步。2025 年我还上了 Berklee Online 的 songwriting 课程，学到了一些技巧，不过写歌依然算不上擅长。
 
-我也会做一些小的音频工具来玩。[**Wave Studio**]({% post_url 2026-12-17-wave-studio %}) 是一个完全在浏览器里运行的多轨音频查看和编辑工具，带 spectrogram（仍在开发中）。
+我也会做一些小的音频工具来玩。[**Wave Studio**]({% post_url 2026-12-17-wave-studio %}) 是一个完全在浏览器里运行的多轨音频查看和编辑工具，带 spectrogram。
 
 ### 网球 🎾
 2025 年搬到 Atlanta 之后，我开始打网球。我上课、定期练习，慢慢提高自己的 [UTR](https://app.utrsports.net/profiles/5990914)。我三十多岁才开始，知道自己永远成不了职业选手，这也没关系。我只想在自己的能力范围内一点点变好，享受进步的过程。
