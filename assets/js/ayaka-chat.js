@@ -6,7 +6,7 @@
   const WORKER_URL = SCRIPT_BASE + "ayaka-tts-worker.js";
   // Ayaka's ears: Silero VAD + Paraformer (Chinese + English) in sherpa-onnx, run by ayaka-asr-worker.js
   const ASR_WORKER_URL = SCRIPT_BASE + "ayaka-asr-worker.js";
-  const ASR_LIB = new URL("../lib/sherpa-onnx/", SCRIPT_BASE).href;
+  const ASR_LIB = new URL("../sherpa-onnx/", SCRIPT_BASE).href; // not under assets/lib: that is a git submodule
   const ASR_FILES = [
     { url: "https://huggingface.co/csukuangfj/vad/resolve/main/silero_vad.onnx", path: "silero_vad.onnx" },
     { url: "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/resolve/main/model.int8.onnx",

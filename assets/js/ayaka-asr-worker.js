@@ -1,5 +1,5 @@
 // Ayaka's ears: voice activity detection (Silero VAD) and speech recognition (Paraformer, Chinese + English) in the
-// browser, with the sherpa-onnx WebAssembly runtime (assets/lib/sherpa-onnx/), run as a classic Web Worker.
+// browser, with the sherpa-onnx WebAssembly runtime (assets/sherpa-onnx/), run as a classic Web Worker.
 //
 // The page sends the microphone as 16 kHz samples. The worker tells it when someone starts or stops speaking, and keeps
 // the audio of the current utterance (from just before the first word) until the page takes or drops it; the page
